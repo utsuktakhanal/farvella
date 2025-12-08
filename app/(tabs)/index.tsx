@@ -1,98 +1,219 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  FlatList,
+  Dimensions,
+  TouchableOpacity,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+import { MaterialIcons } from "@expo/vector-icons";
+import SearchBar from "../../components/SearchBar";
+import DestinationCard from "../../components/DestinationCard";
+import ItineraryCard from "../../components/Itinerary";
+import { theme } from "../../lib/theme";
+import { useState } from "react";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const featuredDestinations = [
+  {
+    id: "1",
+    title: "Pokhara",
+    location: "Kaski, Nepal",
+    image: require("../../assets/images/pokhara.jpg"),
+    rating: 4.9,
+  },
+  {
+    id: "2",
+    title: "Mustang",
+    location: "Upper Mustang, Nepal",
+    image: require("../../assets/images/mustang.jpg"),
+    rating: 4.8,
+  },
+  {
+    id: "3",
+    title: "Kathmandu",
+    location: "Bagmati Province",
+    image: require("../../assets/images/kathmandu.jpg"),
+    rating: 4.7,
+  },
+  {
+    id: "4",
+    title: "Lumbini",
+    location: "Rupandehi, Nepal",
+    image: require("../../assets/images/lumbini.jpg"),
+    rating: 4.9,
+  },
+];
+
+const userItineraries = [
+  {
+    id: "1",
+    title: "Kathmandu Valley Trip",
+    destination: "Kathmandu, Bhaktapur, Lalitpur",
+    startDate: "Dec 10",
+    endDate: "Dec 14",
+    tripDays: 4,
+  },
+  {
+    id: "2",
+    title: "Annapurna Trek",
+    destination: "Annapurna Region, Nepal",
+    startDate: "Nov 20",
+    endDate: "Dec 2",
+    tripDays: 12,
+  },
+  {
+    id: "3",
+    title: "Mustang Winter Tour",
+    destination: "Jomsom, Muktinath, Kagbeni",
+    startDate: "Jan 5",
+    endDate: "Jan 13",
+    tripDays: 8,
+  },
+];
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const [searchValue, setSearchValue] = useState("");
+  const router = useRouter();
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <View style={styles.container}>
+      <SafeAreaView edges={["top"]} style={styles.safeArea}>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.logo}>Farvella</Text>
+            <Text style={styles.tagline}>Plan your next adventure</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.profileButton}
+            onPress={() => router.push("/(tabs)/ProfileScreen")}
+          >
+            <MaterialIcons
+              name="account-circle"
+              size={28}
+              color={theme.primary}
+            />
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          <View style={styles.searchContainer}>
+            <SearchBar value={searchValue} onChangeText={setSearchValue} />
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Featured Destinations</Text>
+            <FlatList
+              data={featuredDestinations}
+              renderItem={({ item }) => (
+                <DestinationCard
+                  id={item.id}
+                  title={item.title}
+                  location={item.location}
+                  image={item.image}
+                  rating={item.rating}
+                  onPress={() => {}}
+                />
+              )}
+              keyExtractor={(item) => item.id}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              scrollEventThrottle={16}
+              contentContainerStyle={styles.destinationsList}
+            />
+          </View>
+
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Your Itineraries</Text>
+              <Text style={styles.viewAll}>View All</Text>
+            </View>
+            {userItineraries.map((itinerary) => (
+              <ItineraryCard
+                key={itinerary.id}
+                id={itinerary.id}
+                title={itinerary.title}
+                destination={itinerary.destination}
+                startDate={itinerary.startDate}
+                endDate={itinerary.endDate}
+                tripDays={itinerary.tripDays}
+                onPress={() => {}}
+              />
+            ))}
+          </View>
+
+          <View style={styles.bottomSpacing} />
+        </ScrollView>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: theme.surface,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  safeArea: {
+    flex: 1,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  header: {
+    paddingHorizontal: theme.spacing.lg,
+    paddingVertical: theme.spacing.lg,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  logo: {
+    fontSize: theme.typography.h1.fontSize,
+    fontWeight: "700",
+    color: theme.primary,
+    marginBottom: theme.spacing.xs,
+  },
+  tagline: {
+    fontSize: theme.typography.bodySmall.fontSize,
+    color: theme.onSurfaceVariant,
+    fontWeight: "500",
+  },
+  profileButton: {
+    padding: theme.spacing.lg,
+  },
+  scrollContent: {
+    flexGrow: 1,
+  },
+  searchContainer: {
+    paddingHorizontal: theme.spacing.lg,
+    marginBottom: theme.spacing.xl,
+  },
+  section: {
+    marginBottom: theme.spacing.xxl,
+    paddingHorizontal: theme.spacing.lg,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: theme.spacing.lg,
+  },
+  sectionTitle: {
+    fontSize: theme.typography.h3.fontSize,
+    fontWeight: "700",
+    color: theme.onSurface,
+  },
+  viewAll: {
+    fontSize: theme.typography.bodySmall.fontSize,
+    color: theme.primary,
+    fontWeight: "600",
+  },
+  destinationsList: {
+    paddingRight: theme.spacing.lg,
+  },
+  bottomSpacing: {
+    height: theme.spacing.xxl,
   },
 });
