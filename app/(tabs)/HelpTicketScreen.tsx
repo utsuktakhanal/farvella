@@ -13,7 +13,7 @@ import { useRouter } from "expo-router";
 import { MaterialIcons } from "@expo/vector-icons";
 import { theme } from "../../lib/theme";
 import FormInput from "../../components/FormInput";
-import { writeTicketData } from "../../scripts/script.js";
+
 interface HelpTicketScreenProps {
   navigation?: any;
 }
@@ -50,14 +50,11 @@ export default function HelpTicketScreen({
     setIsSubmitting(true);
 
     try {
-      const ticketId = Date.now().toString();
-      writeTicketData(ticketId, subject, category, email, description);
-
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
       Alert.alert(
         "Ticket Submitted",
-        `Your ticket ID is ${ticketId}.\nThank you! We've received your support request. Our team will get back to you at ${email} within 24 hours.`,
+        `Thank you! We've received your support request. Our team will get back to you at ${email} within 24 hours.`,
         [
           {
             text: "Go Back",

@@ -21,16 +21,18 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
+  // Mock user data
   const user = {
     name: "Sarah Karki",
     email: "sarah.karki@email.com",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
     totalTrips: 12,
     countriesVisited: 8,
     memberSince: "January 2023",
   };
 
   const handleHelpTicket = () => {
-    router.push("/(tabs)/HelpTicketScreen");
+    router.push("/HelpTicketScreen");
   };
 
   interface ProfileSectionProps {
@@ -80,6 +82,7 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
+        {/* Header with Back Button */}
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.backButton}
@@ -95,7 +98,9 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           <View style={{ width: 40 }} />
         </View>
 
+        {/* User Card */}
         <View style={styles.userCard}>
+          <Image source={{ uri: user.avatar }} style={styles.avatar} />
           <Text style={styles.userName}>{user.name}</Text>
           <Text style={styles.userEmail}>{user.email}</Text>
           <Text
@@ -103,6 +108,7 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           >{`Member since ${user.memberSince}`}</Text>
         </View>
 
+        {/* Stats */}
         <View style={styles.statsContainer}>
           <View style={styles.statBox}>
             <Text style={styles.statNumber}>{user.totalTrips}</Text>
@@ -114,6 +120,7 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           </View>
         </View>
 
+        {/* Help Ticket Button - PROMINENT */}
         <TouchableOpacity
           style={styles.helpButton}
           onPress={handleHelpTicket}
@@ -133,6 +140,8 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           </View>
           <Feather name="arrow-right" size={20} color={theme.onPrimary} />
         </TouchableOpacity>
+
+        {/* Account Settings Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Account</Text>
           <ProfileSection
@@ -158,6 +167,7 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           />
         </View>
 
+        {/* Preferences Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Preferences</Text>
           <ProfileSection
@@ -171,11 +181,12 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
             icon="palette"
             iconColor="#AB47BC"
             title="Theme"
-            subtitle="Dark Mode"
+            subtitle="Light Mode"
             onPress={() => {}}
           />
         </View>
 
+        {/* About Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>About</Text>
           <ProfileSection
@@ -193,6 +204,7 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           />
         </View>
 
+        {/* Logout */}
         <View style={styles.section}>
           <ProfileSection
             icon="logout"
@@ -203,6 +215,7 @@ export default function ProfileScreen({ navigation }: ProfileScreenProps) {
           />
         </View>
 
+        {/* Footer Spacing */}
         <View style={{ height: 40 }} />
       </ScrollView>
     </View>
